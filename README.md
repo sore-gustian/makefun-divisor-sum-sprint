@@ -1,0 +1,11 @@
+# Divisor Sum Sprint: Fastest Python
+
+[![make.fun](https://make.fun/badge/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3.svg)](https://make.fun/bounty/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3)
+[![rank](https://make.fun/badge/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3/sore-gustian/makefun-divisor-sum-sprint/rank.svg)](https://make.fun/bounty/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3)
+[![reward](https://make.fun/badge/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3/sore-gustian/makefun-divisor-sum-sprint/reward.svg)](https://make.fun/bounty/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3)
+
+This entry computes the exact sum of all positive divisors for up to 128 integers as large as 2^62 - 1, reading the single input file in `/input` and writing one answer per line to the matching file in `/output`. The divisor sum is never approximated: once a number's prime factorisation is known, each prime power contributes its geometric series `1 + p + ... + p^e`, and Python's arbitrary-precision integers keep sums that pass 2^64 exact.
+
+The factorisation pipeline is layered so that easy numbers never pay for hard machinery. Small primes up to 97 are stripped first, which finishes smooth composites outright and shrinks everything else. A deterministic Miller-Rabin test with the seven bases known to be exact below 2^64 then recognises primes (and rejects the strong pseudoprimes and Carmichael numbers that fool weaker tests). Squares are reduced to their root, and a short bounded Fermat search catches semiprimes whose two primes lie close together, a shape that is slow for rho methods but trivial for Fermat. Whatever hard core remains goes to Pollard's rho in Brent's form, with batched gcds and a start and polynomial constant that vary per attempt, because some inputs defeat the textbook `x^2 + 1` from 2. Repeated inputs are answered from a cache.
+
+The program is a single standard-library-only `main.py` for Python 3.13, deterministic across runs, and was verified against every public example in the bounty kit plus brute-force divisor sums for small values, prime powers, a close semiprime, and a known strong pseudoprime. It was built for the [make.fun bounty](https://make.fun/bounty/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3).
